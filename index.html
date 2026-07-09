@@ -139,7 +139,15 @@
         <!-- Hero Section -->
         <section id="home" class="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden z-10">
             <!-- Background Elements - Layer 1 (Full Screen Slider) -->
-            <div class="absolute inset-0 z-0">
+            <div
+                class="swiper-button-prev bg-slider-prev !text-white/40 hover:!text-white !left-2 lg:!left-6 z-30 pointer-events-auto transition-colors hidden md:flex">
+            </div>
+            <div
+                class="swiper-button-next bg-slider-next !text-white/40 hover:!text-white !right-2 lg:!right-6 z-30 pointer-events-auto transition-colors hidden md:flex">
+            </div>
+            
+            <div class="absolute inset-0 z-0 pointer-events-none">
+            <div class="absolute inset-0 z-0 pointer-events-none">
                 <div class="swiper bg-slider w-full h-full absolute inset-0"
                     style="--swiper-theme-color: #ffffff; --swiper-pagination-color: #ffffff; --swiper-pagination-bullet-inactive-color: #ffffff; --swiper-pagination-bullet-inactive-opacity: 0.3;">
                     <div class="swiper-wrapper z-10">
@@ -176,7 +184,7 @@
                     </div>
 
                     <!-- BG Slider Controls -->
-                    <div class="swiper-pagination bg-slider-pagination !bottom-10 z-30"></div>
+                    <div class="swiper-pagination bg-slider-pagination !bottom-10 z-30 pointer-events-auto"></div>
                     <div
                         class="swiper-button-prev bg-slider-prev !text-white/40 hover:!text-white !left-6 z-30 transition-colors hidden md:flex">
                     </div>
@@ -1737,6 +1745,8 @@
 </body>
 
 </html>
+
+
 
 
 
