@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+ï»¿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -94,7 +94,7 @@
     </header>
 
     <!-- Main Content -->
-    <main class="pt-32 pb-24 min-h-screen">
+    <main class="overflow-x-hidden pt-32 pb-24 min-h-screen">
         <div class="container mx-auto px-6">
             
             <!-- User Welcome Info Section -->
@@ -265,7 +265,7 @@
                                             <span class="font-heading font-extrabold italic text-sm">ROBUZTA</span>
                                         </div>
                                         <div>
-                                            <div class="text-lg tracking-widest text-slate-900/95" id="vcard-number">•••• •••• •••• ••••</div>
+                                            <div class="text-lg tracking-widest text-slate-900/95" id="vcard-number">â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢</div>
                                         </div>
                                         <div class="flex justify-between text-xs">
                                             <div>
@@ -293,7 +293,7 @@
                                 </div>
                                 <div class="space-y-1">
                                     <label class="text-xs text-slate-900/50 font-medium">CVV</label>
-                                    <input type="password" id="card-cvv-input" class="w-full bg-dark/60 border border-slate-200 rounded-xl px-4 py-2 text-sm focus:border-primary focus:outline-none transition-colors font-mono" placeholder="•••" maxlength="3">
+                                    <input type="password" id="card-cvv-input" class="w-full bg-dark/60 border border-slate-200 rounded-xl px-4 py-2 text-sm focus:border-primary focus:outline-none transition-colors font-mono" placeholder="â€¢â€¢â€¢" maxlength="3">
                                 </div>
                             </div>
                         </div>
@@ -514,7 +514,7 @@
                 formattedVal += val[i];
             }
             e.target.value = formattedVal;
-            document.getElementById('vcard-number').innerText = formattedVal || '•••• •••• •••• ••••';
+            document.getElementById('vcard-number').innerText = formattedVal || 'â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢';
         });
 
         cardExpInput.addEventListener('input', (e) => {
@@ -579,6 +579,10 @@
 <script src="../js/auth.js?v=2"></script>
 </body>
 </html>
+
+
+
+
 
 
 
