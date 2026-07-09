@@ -1,7 +1,13 @@
 // Dynamic Authentication Status in Navbar Header
 document.addEventListener('DOMContentLoaded', () => {
     const checkAuthStatus = () => {
-        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        let currentUser = null;
+        try {
+            const stored = localStorage.getItem('currentUser');
+            if (stored) currentUser = JSON.parse(stored);
+        } catch (e) {
+            localStorage.removeItem('currentUser');
+        }
         
         const headers = document.querySelectorAll('header');
         
@@ -23,7 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const bookBtn = actionsDiv.querySelector('a[href="booking.html"]') || actionsDiv.querySelector('a[href="index.html#book"]');
             
-            const isRoot = window.location.pathname.endsWith('index.html') || window.location.pathname === '/' || !window.location.pathname.includes('pages/');
+            const isPage = window.location.pathname.toLowerCase().includes('/pages/');
+            const isRoot = !isPage;
             const pPath = isRoot ? 'pages/' : '';
 
             if (currentUser) {
@@ -70,7 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Mobile Auth Logic
         const mobileAuthContainer = document.getElementById('mobile-auth-container');
         if (mobileAuthContainer) {
-            const isRoot = window.location.pathname.endsWith('index.html') || window.location.pathname === '/' || !window.location.pathname.includes('pages/');
+            const isPage = window.location.pathname.toLowerCase().includes('/pages/');
+            const isRoot = !isPage;
             const pPath = isRoot ? 'pages/' : '';
             if (currentUser) {
                 mobileAuthContainer.innerHTML = `
@@ -130,7 +138,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         toast.remove();
                         // Redirect to login, passing the intent
                         localStorage.setItem('redirectAfterLogin', 'booking.html');
-                        const isRoot = window.location.pathname.endsWith('index.html') || window.location.pathname === '/' || !window.location.pathname.includes('pages/');
+                        const isPage = window.location.pathname.toLowerCase().includes('/pages/');
+                        const isRoot = !isPage;
                         window.location.href = isRoot ? 'pages/login.html' : 'login.html';
                     }, 2000);
                 }
